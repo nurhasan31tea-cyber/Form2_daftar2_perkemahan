@@ -53,7 +53,7 @@
                     <span id="adminBadge" class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">!</span>
                 </button>
                 <button onclick="switchView('stats')" id="btnViewStats" class="px-3 py-2 text-xs font-bold rounded-lg transition text-amber-200 hover:text-white">
-                    📊 Perbandingan Zona & Peserta
+                    📊 Perbandingan Zona
                 </button>
             </div>
         </div>
@@ -285,18 +285,29 @@
             </div>
         </div>
 
-        <!-- ================= VIEW 2: PANEL ADMIN ================= -->
-        <div id="sectionAdmin" class="hidden wood-board p-6 rounded-2xl text-white space-y-6">
-            <div class="border-b border-amber-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <!-- ================= VIEW 2: PANEL ADMIN DENGAN SUB-TAB STATISTIK ================= -->
+        <div id="sectionAdmin" class="hidden wood-board p-6 rounded-2xl text-white space-y-5">
+            
+            <!-- HEADER PANEL ADMIN -->
+            <div class="border-b border-amber-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-xl font-bold flex items-center gap-2">
                         <span>⚙️</span> Panel Pengelola / Admin Buper
                     </h2>
-                    <p class="text-xs text-amber-200/80 mt-1">Konfirmasi pendaftaran masuk, kirim konfirmasi WA, reschedule jadwal, input sewa alat, kelola DP & Brosur.</p>
+                    <p class="text-xs text-amber-200/80 mt-1">Konfirmasi pendaftaran, input sewa alat, statistik keuangan & operasional.</p>
                 </div>
-                <!-- Tombol Kunci / Logout Admin -->
                 <button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1 w-fit shadow">
                     🔒 Keluar (Lock Admin)
+                </button>
+            </div>
+
+            <!-- SUB-NAVIGASI TAB KHUSUS ADMIN -->
+            <div class="flex border-b border-amber-800/80 pb-2 gap-2 text-xs font-bold">
+                <button id="adminTabBtnManage" onclick="switchAdminTab('manage')" class="px-4 py-2 rounded-xl transition bg-emerald-600 text-white shadow">
+                    📋 Kelola Reservasi & Input
+                </button>
+                <button id="adminTabBtnStats" onclick="switchAdminTab('stats')" class="px-4 py-2 rounded-xl transition text-amber-200 hover:text-white bg-amber-950/60 border border-amber-800">
+                    💰 Statistik Keuangan & Analytics Admin
                 </button>
             </div>
 
@@ -308,7 +319,8 @@
                 <div id="adminNotificationContent" class="text-xs text-amber-100 space-y-1"></div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- TAB 1: KELOLA RESERVASI & INPUT JADWAL -->
+            <div id="adminTabManage" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- KOLOM KIRI ADMIN: INPUT JADWAL & PENGATURAN BROSUR -->
                 <div class="lg:col-span-5 space-y-4">
                     <div class="card-box p-5 rounded-xl text-slate-800 space-y-4">
@@ -395,7 +407,7 @@
                         <h3 class="text-xs font-bold text-emerald-900 border-b pb-1.5 flex items-center gap-1.5">
                             <span>🖼️</span> Pengaturan Gambar Brosur Dinamis
                         </h3>
-                        <p class="text-[11px] text-slate-500">Masukkan link/URL gambar brosur terbaru (contoh: dari Imgur, Google Drive public, atau link website):</p>
+                        <p class="text-[11px] text-slate-500">Masukkan link/URL gambar brosur terbaru:</p>
                         
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 mb-1">URL Gambar Brosur</label>
@@ -404,7 +416,7 @@
 
                         <div class="flex gap-2">
                             <button onclick="saveBrochureUrl()" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-2 rounded-lg text-xs transition shadow">
-                                💾 Simpan Gambar Brosur
+                                💾 Simpan Gambar
                             </button>
                             <button onclick="resetBrochureUrl()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2 rounded-lg text-xs transition">
                                 Reset
@@ -424,9 +436,104 @@
                     </div>
                 </div>
             </div>
+
+            <!-- TAB 2: STATISTIK KEUANGAN & OPERASIONAL KHUSUS ADMIN -->
+            <div id="adminTabStats" class="hidden space-y-6">
+                
+                <!-- CARD RINGKASAN FINANSIAL ADMIN (KPI CARDS) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-slate-800">
+                    <div class="card-box p-4 rounded-xl border-l-4 border-l-emerald-600">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase block">Estimasi HTM (Pelajar)</span>
+                        <div class="text-lg font-black text-emerald-900 mt-1" id="statAdminHtm">Rp 0</div>
+                        <p class="text-[10px] text-slate-500 mt-0.5"><span id="statAdminPeserta">0</span> Peserta Dikonfirmasi</p>
+                    </div>
+
+                    <div class="card-box p-4 rounded-xl border-l-4 border-l-amber-500">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase block">Estimasi Sewa Alat</span>
+                        <div class="text-lg font-black text-amber-900 mt-1" id="statAdminSewa">Rp 0</div>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Tenda, Tarub, Sound System, dll</p>
+                    </div>
+
+                    <div class="card-box p-4 rounded-xl border-l-4 border-l-blue-600">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase block">Total DP Terkumpul</span>
+                        <div class="text-lg font-black text-blue-900 mt-1" id="statAdminDp">Rp 0</div>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Pembayaran Awal Terkonfirmasi</p>
+                    </div>
+
+                    <div class="card-box p-4 rounded-xl border-l-4 border-l-purple-600">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase block">Total Gross / Pelunasan</span>
+                        <div class="text-lg font-black text-purple-900 mt-1" id="statAdminTotal">Rp 0</div>
+                        <p class="text-[10px] text-slate-500 mt-0.5">Sisa Pelunasan: <b id="statAdminSisa" class="text-emerald-700">Rp 0</b></p>
+                    </div>
+                </div>
+
+                <!-- DIAGRAM KHUSUS ADMIN -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- CHART STATUS RESERVASI -->
+                    <div class="card-box p-4 rounded-2xl text-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-900 mb-1">Status Distribusi Pendaftaran</h4>
+                            <p class="text-[10px] text-slate-500 mb-2">Persentase status booking masuk.</p>
+                        </div>
+                        <div class="w-full h-[220px] relative flex items-center justify-center">
+                            <canvas id="chartAdminStatus"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- CHART SEWA ALAT TERLARIS -->
+                    <div class="card-box p-4 rounded-2xl text-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-900 mb-1">Fasilitas / Alat Paling Diminati</h4>
+                            <p class="text-[10px] text-slate-500 mb-2">Total item disewa oleh sekolah.</p>
+                        </div>
+                        <div class="w-full h-[220px] relative flex items-center justify-center">
+                            <canvas id="chartAdminEquipment"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- CHART FINANSIAL BULANAN -->
+                    <div class="card-box p-4 rounded-2xl text-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-emerald-900 mb-1">Proyeksi Pendapatan Kotor Per Bulan</h4>
+                            <p class="text-[10px] text-slate-500 mb-2">HTM + Sewa Peralatan (Tahun Aktif).</p>
+                        </div>
+                        <div class="w-full h-[220px] relative flex items-center justify-center">
+                            <canvas id="chartAdminRevenue"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABEL LAPORAN RINGKASAN FINANSIAL PER INSTANSI -->
+                <div class="card-box p-5 rounded-2xl text-slate-800 space-y-3">
+                    <h4 class="text-sm font-bold text-emerald-900 border-b pb-2 flex items-center justify-between">
+                        <span>📋 Laporan Rincian Keuangan Per Sekolah / Instansi</span>
+                        <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">Grup Dikonfirmasi</span>
+                    </h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-[11px] text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 font-bold border-b">
+                                    <th class="p-2">Sekolah / Instansi</th>
+                                    <th class="p-2">Tanggal</th>
+                                    <th class="p-2 text-center">Peserta</th>
+                                    <th class="p-2 text-right">Est. HTM</th>
+                                    <th class="p-2 text-right">Est. Sewa Alat</th>
+                                    <th class="p-2 text-right">Total Tagihan</th>
+                                    <th class="p-2 text-right">DP Bayar</th>
+                                    <th class="p-2 text-right">Sisa Pelunasan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminFinancialTableBody">
+                                <!-- Generated JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
-        <!-- ================= VIEW 3: STATISTIK & PERBANDINGAN PESERTA ================= -->
+        <!-- ================= VIEW 3: STATISTIK & PERBANDINGAN PESERTA (UMUM) ================= -->
         <div id="sectionStats" class="hidden wood-board p-6 rounded-2xl text-white space-y-6">
             <div class="border-b border-amber-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -506,7 +613,7 @@
 
     </div>
 
-    <!-- MODAL LOGIN ADMIN (VERIFIKASI PIN AKSED) -->
+    <!-- MODAL LOGIN ADMIN -->
     <div id="adminLoginModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-3">
         <div class="card-box w-full max-w-sm p-6 rounded-2xl shadow-2xl space-y-4 text-slate-800 text-center">
             <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">🔒</div>
@@ -533,7 +640,6 @@
             </h3>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-                <!-- TAMPILAN GAMBAR POSTER DENGAN FALLBACK AUTOMATIS -->
                 <div class="md:col-span-6 bg-slate-900 p-2 rounded-xl border border-amber-800 flex flex-col items-center justify-center">
                     <img id="posterImg" 
                          src="1000677676.jpg" 
@@ -543,7 +649,6 @@
                     <p class="text-[10px] text-amber-200/70 mt-2 italic text-center">Menghubungkan Anak dengan Alam Melalui Camping</p>
                 </div>
 
-                <!-- RINCIAN TEKS DARI BROSUR -->
                 <div class="md:col-span-6 space-y-3 text-xs">
                     <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
                         <span class="font-bold text-emerald-900 text-sm block mb-1">🏷️ TIKET MASUK PELAJAR / SISWA</span>
@@ -709,7 +814,7 @@
     <script>
         // --- KEAMANAN ADMIN / PIN ---
         let isAdminLoggedIn = false;
-        const ADMIN_PIN = "311294"; // PIN ADMIN BARU
+        const ADMIN_PIN = "311294";
 
         function openAdminLoginModal() {
             document.getElementById('adminPinInput').value = '';
@@ -739,6 +844,19 @@
             alert('Anda telah keluar dari Panel Admin.');
         }
 
+        // --- TARIF RESMI FASILITAS & BUPER ---
+        const PRICELIST_EQUIPMENT = {
+            "Tenda Dom/Prisma": 75000,
+            "Tarub": 250000,
+            "Sound System": 400000,
+            "Kayu Bakar": 110000,
+            "Sleeping Bag": 15000,
+            "Matras": 10000,
+            "Catering": 15000
+        };
+
+        const HTM_PELAJAR_PER_PERSON = 15000;
+
         // --- DATA BUPER ---
         let bookedList = JSON.parse(localStorage.getItem('buperBookedListMultiStatusDP')) || [
             { zona: ["Zona A"], sekolah: "SMAN 1 Cirebon", tglMulai: "2026-07-06", tglSelesai: "2026-07-07", peserta: 120, telp: "081111222333", dp: "Rp 250.000", status: "Dikonfirmasi", alatSewa: [{nama: "Tenda Dom/Prisma", qty: 10}, {nama: "Kayu Bakar", qty: 2}] },
@@ -757,6 +875,180 @@
 
         function saveData() {
             localStorage.setItem('buperBookedListMultiStatusDP', JSON.stringify(bookedList));
+        }
+
+        // --- HELPER METODE UANG & ANGKA ---
+        function parseCurrencyNumber(str) {
+            if (!str) return 0;
+            let num = str.replace(/[^0-9]/g, '');
+            return parseInt(num) || 0;
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+        }
+
+        // --- SUB-TAB CONTROL PANEL ADMIN ---
+        function switchAdminTab(tab) {
+            const manageSec = document.getElementById('adminTabManage');
+            const statsSec = document.getElementById('adminTabStats');
+            const btnManage = document.getElementById('adminTabBtnManage');
+            const btnStats = document.getElementById('adminTabBtnStats');
+
+            if (tab === 'manage') {
+                manageSec.classList.remove('hidden');
+                statsSec.classList.add('hidden');
+                btnManage.className = "px-4 py-2 rounded-xl transition bg-emerald-600 text-white shadow font-bold";
+                btnStats.className = "px-4 py-2 rounded-xl transition text-amber-200 hover:text-white bg-amber-950/60 border border-amber-800 font-bold";
+            } else if (tab === 'stats') {
+                manageSec.classList.add('hidden');
+                statsSec.classList.remove('hidden');
+                btnManage.className = "px-4 py-2 rounded-xl transition text-amber-200 hover:text-white bg-amber-950/60 border border-amber-800 font-bold";
+                btnStats.className = "px-4 py-2 rounded-xl transition bg-amber-700 text-white shadow font-bold";
+                renderAdminStats();
+            }
+        }
+
+        // --- STATISTIK KHUSUS ADMIN & FINANSIAL ---
+        let chartAdminStatusInstance = null;
+        let chartAdminEquipmentInstance = null;
+        let chartAdminRevenueInstance = null;
+
+        function renderAdminStats() {
+            let totalPesertaConfirmed = 0;
+            let totalHTMRevenue = 0;
+            let totalEquipmentRevenue = 0;
+            let totalDpCollected = 0;
+
+            let statusCounts = { "Dikonfirmasi": 0, "Pending": 0, "Dibatalkan": 0 };
+            let equipmentCounts = {};
+            let monthlyRevenues = new Array(12).fill(0);
+
+            const tableBody = document.getElementById('adminFinancialTableBody');
+            tableBody.innerHTML = '';
+
+            bookedList.forEach(item => {
+                let status = item.status || "Dikonfirmasi";
+                if (statusCounts[status] !== undefined) statusCounts[status]++;
+
+                let dpVal = parseCurrencyNumber(item.dp);
+
+                if (status === "Dikonfirmasi") {
+                    let peserta = item.peserta || 0;
+                    totalPesertaConfirmed += peserta;
+
+                    let htmVal = peserta * HTM_PELAJAR_PER_PERSON;
+                    totalHTMRevenue += htmVal;
+
+                    let sewaVal = 0;
+                    if (item.alatSewa && item.alatSewa.length > 0) {
+                        item.alatSewa.forEach(a => {
+                            let priceUnit = PRICELIST_EQUIPMENT[a.nama] || 0;
+                            let subTotal = (a.qty || 1) * priceUnit;
+                            sewaVal += subTotal;
+
+                            equipmentCounts[a.nama] = (equipmentCounts[a.nama] || 0) + (a.qty || 1);
+                        });
+                    }
+                    totalEquipmentRevenue += sewaVal;
+                    totalDpCollected += dpVal;
+
+                    let totalBill = htmVal + sewaVal;
+                    let remainingBill = totalBill - dpVal;
+
+                    let startDate = new Date(item.tglMulai);
+                    if (!isNaN(startDate.getTime())) {
+                        monthlyRevenues[startDate.getMonth()] += totalBill;
+                    }
+
+                    // Tambah Baris Tabel
+                    let tr = document.createElement('tr');
+                    tr.className = "border-b hover:bg-slate-50/80";
+                    tr.innerHTML = `
+                        <td class="p-2 font-bold text-slate-800">${item.sekolah}</td>
+                        <td class="p-2 text-slate-600">${item.tglMulai} s.d. ${item.tglSelesai}</td>
+                        <td class="p-2 text-center font-semibold">${peserta}</td>
+                        <td class="p-2 text-right">${formatRupiah(htmVal)}</td>
+                        <td class="p-2 text-right">${formatRupiah(sewaVal)}</td>
+                        <td class="p-2 text-right font-bold text-slate-900">${formatRupiah(totalBill)}</td>
+                        <td class="p-2 text-right text-blue-700 font-semibold">${formatRupiah(dpVal)}</td>
+                        <td class="p-2 text-right font-bold ${remainingBill > 0 ? 'text-red-600' : 'text-emerald-600'}">${formatRupiah(remainingBill)}</td>
+                    `;
+                    tableBody.appendChild(tr);
+                }
+            });
+
+            let grossTotalRevenue = totalHTMRevenue + totalEquipmentRevenue;
+            let sisaPelunasanTotal = grossTotalRevenue - totalDpCollected;
+
+            // Render ke KPI Card Admin
+            document.getElementById('statAdminHtm').innerText = formatRupiah(totalHTMRevenue);
+            document.getElementById('statAdminPeserta').innerText = totalPesertaConfirmed;
+            document.getElementById('statAdminSewa').innerText = formatRupiah(totalEquipmentRevenue);
+            document.getElementById('statAdminDp').innerText = formatRupiah(totalDpCollected);
+            document.getElementById('statAdminTotal').innerText = formatRupiah(grossTotalRevenue);
+            document.getElementById('statAdminSisa').innerText = formatRupiah(sisaPelunasanTotal);
+
+            // 1. Chart Status Reservasi
+            if (chartAdminStatusInstance) chartAdminStatusInstance.destroy();
+            chartAdminStatusInstance = new Chart(document.getElementById('chartAdminStatus').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Dikonfirmasi', 'Pending', 'Dibatalkan'],
+                    datasets: [{
+                        data: [statusCounts["Dikonfirmasi"], statusCounts["Pending"], statusCounts["Dibatalkan"]],
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444']
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }
+                }
+            });
+
+            // 2. Chart Sewa Alat Terlaris
+            let eqLabels = Object.keys(equipmentCounts);
+            let eqData = Object.values(equipmentCounts);
+
+            if (chartAdminEquipmentInstance) chartAdminEquipmentInstance.destroy();
+            chartAdminEquipmentInstance = new Chart(document.getElementById('chartAdminEquipment').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: eqLabels.length > 0 ? eqLabels : ['Belum Ada Sewa'],
+                    datasets: [{
+                        label: 'Total Unit Disewa',
+                        data: eqData.length > 0 ? eqData : [0],
+                        backgroundColor: '#f59e0b',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // 3. Chart Proyeksi Pendapatan Bulanan
+            let monthNames = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+            if (chartAdminRevenueInstance) chartAdminRevenueInstance.destroy();
+            chartAdminRevenueInstance = new Chart(document.getElementById('chartAdminRevenue').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: monthNames,
+                    datasets: [{
+                        label: 'Gross Revenue (Rp)',
+                        data: monthlyRevenues,
+                        backgroundColor: '#10b981',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true } },
+                    plugins: { legend: { display: false } }
+                }
+            });
         }
 
         // --- HELPER BROSUR MODAL & DINAMIS URL ---
@@ -1294,7 +1586,7 @@
             alert('Data pendaftaran, zona, peserta & sewa alat berhasil diperbarui!');
         }
 
-        // --- DIAGRAM STATISTIK ---
+        // --- DIAGRAM STATISTIK (UMUM) ---
         function renderCharts() {
             const zones = ["Zona A", "Zona B", "Zona C", "Zona Wisata"];
             const year = parseInt(document.getElementById('globalStatYear').value);
@@ -1612,5 +1904,3 @@
     </script>
 </body>
 </html>
-
-                                                                                    
