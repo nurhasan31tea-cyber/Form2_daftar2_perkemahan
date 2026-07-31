@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -613,6 +614,18 @@
 
     </div>
 
+    <!-- MODAL CUSTOM ALERT/CONFIRM -->
+    <div id="customDialogModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-[100] flex items-center justify-center p-3">
+        <div class="card-box w-full max-w-sm p-6 rounded-2xl shadow-2xl space-y-4 text-slate-800 text-center">
+            <div id="dialogIcon" class="w-12 h-12 rounded-full flex items-center justify-center mx-auto text-2xl font-bold bg-amber-100 text-amber-700">⚠️</div>
+            <h3 id="dialogTitle" class="text-lg font-bold text-emerald-900">Perhatian</h3>
+            <p id="dialogMessage" class="text-xs text-slate-600 whitespace-pre-wrap"></p>
+            <div id="dialogButtons" class="flex gap-2 justify-center mt-4">
+                <!-- Buttons will be injected here -->
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL LOGIN ADMIN -->
     <div id="adminLoginModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-3">
         <div class="card-box w-full max-w-sm p-6 rounded-2xl shadow-2xl space-y-4 text-slate-800 text-center">
@@ -812,11 +825,49 @@
 
     <!-- LOGIKA JAVASCRIPT LENGKAP -->
     <script>
+        // --- CUSTOM DIALOG UI ---
+        let dialogResolve = null;
+
+        function showCustomDialog({ title, message, icon = '⚠️', type = 'alert', confirmText = 'Oke', cancelText = 'Batal' }) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('customDialogModal');
+                document.getElementById('dialogIcon').innerText = icon;
+                document.getElementById('dialogTitle').innerText = title || (type === 'alert' ? 'Perhatian' : 'Konfirmasi');
+                document.getElementById('dialogMessage').innerText = message;
+                
+                const btnContainer = document.getElementById('dialogButtons');
+                btnContainer.innerHTML = '';
+
+                if (type === 'confirm') {
+                    const cancelBtn = document.createElement('button');
+                    cancelBtn.className = 'px-4 py-2 bg-slate-300 hover:bg-slate-400 text-slate-700 font-bold rounded-xl text-xs transition';
+                    cancelBtn.innerText = cancelText;
+                    cancelBtn.onclick = () => { closeCustomDialog(); resolve(false); };
+                    btnContainer.appendChild(cancelBtn);
+                }
+
+                const confirmBtn = document.createElement('button');
+                confirmBtn.className = 'px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition shadow';
+                confirmBtn.innerText = confirmText;
+                confirmBtn.onclick = () => { closeCustomDialog(); resolve(true); };
+                btnContainer.appendChild(confirmBtn);
+
+                modal.classList.remove('hidden');
+                dialogResolve = resolve;
+            });
+        }
+
+        function closeCustomDialog() {
+            document.getElementById('customDialogModal').classList.add('hidden');
+        }
+
         // --- KEAMANAN ADMIN / PIN ---
         let isAdminLoggedIn = false;
+        let pendingViewTarget = null;
         const ADMIN_PIN = "311294";
 
-        function openAdminLoginModal() {
+        function openAdminLoginModal(targetView = 'admin') {
+            pendingViewTarget = targetView;
             document.getElementById('adminPinInput').value = '';
             document.getElementById('adminLoginError').classList.add('hidden');
             document.getElementById('adminLoginModal').classList.remove('hidden');
@@ -825,14 +876,16 @@
 
         function closeAdminLoginModal() {
             document.getElementById('adminLoginModal').classList.add('hidden');
+            pendingViewTarget = null;
         }
 
         function verifyAdminPin() {
             const inputPin = document.getElementById('adminPinInput').value;
             if (inputPin === ADMIN_PIN) {
                 isAdminLoggedIn = true;
+                const target = pendingViewTarget || 'admin';
                 closeAdminLoginModal();
-                switchView('admin');
+                switchView(target);
             } else {
                 document.getElementById('adminLoginError').classList.remove('hidden');
             }
@@ -841,7 +894,7 @@
         function logoutAdmin() {
             isAdminLoggedIn = false;
             switchView('user');
-            alert('Anda telah keluar dari Panel Admin.');
+            showCustomDialog({ message: 'Anda telah keluar dari Panel Admin.', icon: '🔒', title: 'Logout Sukses' });
         }
 
         // --- TARIF RESMI FASILITAS & BUPER ---
@@ -1070,22 +1123,23 @@
             const inputVal = document.getElementById('adminBrochureUrl').value.trim();
 
             if (!inputVal) {
-                alert('Harap masukkan URL gambar yang valid!');
+                showCustomDialog({ message: 'Harap masukkan URL gambar yang valid!', icon: '❌', title: 'Error' });
                 return;
             }
 
             currentBrochureUrl = inputVal;
             localStorage.setItem('buperBrochureUrl', currentBrochureUrl);
             loadBrochureImage();
-            alert('Gambar brosur berhasil diperbarui!');
+            showCustomDialog({ message: 'Gambar brosur berhasil diperbarui!', icon: '✅', title: 'Sukses' });
         }
 
-        function resetBrochureUrl() {
-            if (confirm('Kembalikan gambar brosur ke default awal?')) {
+        async function resetBrochureUrl() {
+            const confirmed = await showCustomDialog({ type: 'confirm', message: 'Kembalikan gambar brosur ke default awal?', icon: '🔄', title: 'Reset Brosur' });
+            if (confirmed) {
                 currentBrochureUrl = '1000677676.jpg';
                 localStorage.removeItem('buperBrochureUrl');
                 loadBrochureImage();
-                alert('Gambar brosur dikembalikan ke default.');
+                showCustomDialog({ message: 'Gambar brosur dikembalikan ke default.', icon: '✅', title: 'Sukses' });
             }
         }
 
@@ -1110,7 +1164,7 @@
         function sendWhatsApp(index) {
             let item = bookedList[index];
             if (!item.telp || item.telp === "-" || item.telp.trim() === "") {
-                alert("Nomor WhatsApp pembooking tidak valid atau belum diisi!");
+                showCustomDialog({ message: "Nomor WhatsApp pembooking tidak valid atau belum diisi!", icon: '❌', title: 'Error' });
                 return;
             }
 
@@ -1417,13 +1471,13 @@
             checkAndGenerateNotifications();
         }
 
-        function changeStatus(index, newStatus) {
+        async function changeStatus(index, newStatus) {
             let item = bookedList[index];
 
             if (newStatus === "Dikonfirmasi") {
                 let check = checkBookingConflictsForZones(item.zona, item.tglMulai, item.tglSelesai, index);
                 if (check.conflict) {
-                    alert('Gagal Mengonfirmasi!\nJadwal bentrok dengan pendaftar lain yang sudah dikonfirmasi:\n' + check.message);
+                    showCustomDialog({ message: 'Gagal Mengonfirmasi!\nJadwal bentrok dengan pendaftar lain yang sudah dikonfirmasi:\n' + check.message, icon: '❌', title: 'Bentrok Jadwal' });
                     return;
                 }
             }
@@ -1434,17 +1488,19 @@
             renderAdminList();
 
             if (newStatus === "Dikonfirmasi") {
-                let kirimWA = confirm(
-                    `Status pendaftaran untuk "${item.sekolah}" berhasil diubah menjadi Dikonfirmasi! 🎉\n\n` +
-                    `Apakah Anda ingin langsung membuka WhatsApp untuk mengirim pesan konfirmasi ke pembooking?`
-                );
+                const kirimWA = await showCustomDialog({
+                    type: 'confirm',
+                    message: `Status pendaftaran untuk "${item.sekolah}" berhasil diubah menjadi Dikonfirmasi! 🎉\n\nApakah Anda ingin langsung membuka WhatsApp untuk mengirim pesan konfirmasi ke pembooking?`,
+                    icon: '✅',
+                    title: 'Konfirmasi Berhasil'
+                });
                 if (kirimWA) sendWhatsApp(index);
             } else {
-                alert(`Status pendaftaran berhasil diubah menjadi: ${newStatus}`);
+                showCustomDialog({ message: `Status pendaftaran berhasil diubah menjadi: ${newStatus}`, icon: '✅', title: 'Sukses' });
             }
         }
 
-        function addNewBooking() {
+        async function addNewBooking() {
             let selectedZonas = Array.from(document.querySelectorAll('input[name="adminZonaCheckbox"]:checked')).map(el => el.value);
             let sekolah = document.getElementById('adminNamaSekolah').value.trim();
             let tglMulai = document.getElementById('adminTglMulai').value;
@@ -1453,12 +1509,12 @@
             let peserta = parseInt(document.getElementById('adminJumlahPeserta').value) || 50;
             let dp = document.getElementById('adminDpBooking').value.trim();
 
-            if(selectedZonas.length === 0) { alert('Pilih minimal 1 zona perkemahan!'); return; }
-            if(!sekolah || !tglMulai || !tglSelesai) { alert('Semua field wajib diisi!'); return; }
-            if(tglMulai > tglSelesai) { alert('Tanggal mulai tidak boleh melebihi tanggal selesai!'); return; }
+            if(selectedZonas.length === 0) { showCustomDialog({message: 'Pilih minimal 1 zona perkemahan!'}); return; }
+            if(!sekolah || !tglMulai || !tglSelesai) { showCustomDialog({message: 'Semua field wajib diisi!'}); return; }
+            if(tglMulai > tglSelesai) { showCustomDialog({message: 'Tanggal mulai tidak boleh melebihi tanggal selesai!'}); return; }
 
             let check = checkBookingConflictsForZones(selectedZonas, tglMulai, tglSelesai);
-            if(check.conflict) { alert('Gagal Menyimpan!\n' + check.message); return; }
+            if(check.conflict) { showCustomDialog({message: 'Gagal Menyimpan!\n' + check.message}); return; }
 
             let selectedAlat = [];
             document.querySelectorAll('input[name="adminAlatCheckbox"]:checked').forEach(cb => {
@@ -1485,12 +1541,22 @@
             document.getElementById('adminJumlahPeserta').value = '';
             document.getElementById('adminDpBooking').value = '';
             
-            let kirimWA = confirm('Jadwal zona berhasil ditambahkan dan langsung dikonfirmasi!\n\nIngin kirim rincian via WhatsApp sekarang?');
+            const kirimWA = await showCustomDialog({
+                type: 'confirm',
+                message: 'Jadwal zona berhasil ditambahkan dan langsung dikonfirmasi!\n\nIngin kirim rincian via WhatsApp sekarang?',
+                title: 'Berhasil'
+            });
             if (kirimWA) sendWhatsApp(bookedList.length - 1);
         }
 
-        function deleteBooking(index) {
-            if(confirm(`Yakin ingin menghapus jadwal ini dari sistem?`)) {
+        async function deleteBooking(index) {
+            const confirmed = await showCustomDialog({
+                type: 'confirm',
+                message: `Yakin ingin menghapus jadwal ini dari sistem?`,
+                icon: '🗑️',
+                title: 'Hapus Reservasi'
+            });
+            if(confirmed) {
                 bookedList.splice(index, 1);
                 saveData();
                 renderCalendar();
@@ -1555,12 +1621,12 @@
             let newPeserta = parseInt(document.getElementById('editPeserta').value) || 50;
             let newDp = document.getElementById('editDpBooking').value.trim();
 
-            if(selectedZonas.length === 0) { alert('Pilih minimal 1 zona perkemahan!'); return; }
-            if(!newMulai || !newSelesai || newMulai > newSelesai) { alert('Rentang tanggal tidak valid!'); return; }
+            if(selectedZonas.length === 0) { showCustomDialog({message: 'Pilih minimal 1 zona perkemahan!'}); return; }
+            if(!newMulai || !newSelesai || newMulai > newSelesai) { showCustomDialog({message: 'Rentang tanggal tidak valid!'}); return; }
 
             if(item.status === "Dikonfirmasi") {
                 let check = checkBookingConflictsForZones(selectedZonas, newMulai, newSelesai, index);
-                if(check.conflict) { alert('Gagal Mengubah Jadwal!\n' + check.message); return; }
+                if(check.conflict) { showCustomDialog({message: 'Gagal Mengubah Jadwal!\n' + check.message}); return; }
             }
 
             let selectedAlat = [];
@@ -1583,7 +1649,7 @@
             renderCalendar();
             renderAdminList();
             closeRescheduleModal();
-            alert('Data pendaftaran, zona, peserta & sewa alat berhasil diperbarui!');
+            showCustomDialog({ message: 'Data pendaftaran, zona, peserta & sewa alat berhasil diperbarui!', icon: '✅', title: 'Sukses' });
         }
 
         // --- DIAGRAM STATISTIK (UMUM) ---
@@ -1801,9 +1867,9 @@
         }
 
         function switchView(view) {
-            // Proteksi Halaman Admin
-            if (view === 'admin' && !isAdminLoggedIn) {
-                openAdminLoginModal();
+            // Proteksi Halaman Admin & Perbandingan Zona
+            if ((view === 'admin' || view === 'stats') && !isAdminLoggedIn) {
+                openAdminLoginModal(view);
                 return;
             }
 
@@ -1849,8 +1915,8 @@
             let tglSelesai = document.getElementById('tglSelesai').value;
             let dp = document.getElementById('dpBooking').value.trim();
 
-            if(selectedZonas.length === 0) { alert('Harap pilih minimal 1 zona perkemahan!'); return; }
-            if(tglMulai > tglSelesai) { alert('Tanggal mulai tidak boleh melebihi tanggal selesai!'); return; }
+            if(selectedZonas.length === 0) { showCustomDialog({message: 'Harap pilih minimal 1 zona perkemahan!'}); return; }
+            if(tglMulai > tglSelesai) { showCustomDialog({message: 'Tanggal mulai tidak boleh melebihi tanggal selesai!'}); return; }
 
             let peserta = 50;
             let selectedSiswa = document.querySelector('input[name="jumlahSiswa"]:checked');
@@ -1904,3 +1970,5 @@
     </script>
 </body>
 </html>
+
+```
