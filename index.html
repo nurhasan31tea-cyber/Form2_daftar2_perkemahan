@@ -294,6 +294,10 @@
                     </h2>
                     <p class="text-xs text-amber-200/80 mt-1">Konfirmasi pendaftaran masuk, kirim konfirmasi WA, reschedule jadwal, input sewa alat, kelola DP & Brosur.</p>
                 </div>
+                <!-- Tombol Kunci / Logout Admin -->
+                <button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1 w-fit shadow">
+                    🔒 Keluar (Lock Admin)
+                </button>
             </div>
 
             <!-- AREA NOTIFIKASI ADMIN -->
@@ -502,7 +506,24 @@
 
     </div>
 
-    <!-- MODAL BROSUR DIGITAL (DENGAN GAMBAR BROSUR DINAMIS & FALLBACK) -->
+    <!-- MODAL LOGIN ADMIN (VERIFIKASI PIN AKSED) -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-3">
+        <div class="card-box w-full max-w-sm p-6 rounded-2xl shadow-2xl space-y-4 text-slate-800 text-center">
+            <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">🔒</div>
+            <h3 class="text-lg font-bold text-emerald-900">Keamanan Panel Admin</h3>
+            <p class="text-xs text-slate-600">Masukkan PIN Admin untuk mengakses halaman pengelola:</p>
+            <div>
+                <input type="password" id="adminPinInput" class="w-full px-3 py-2 text-center text-lg tracking-widest border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="******" onkeyup="if(event.key==='Enter') verifyAdminPin()">
+                <p id="adminLoginError" class="text-xs text-red-600 font-bold mt-2 hidden">⚠️ PIN Salah! Silakan coba lagi.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeAdminLoginModal()" class="w-1/2 bg-slate-300 hover:bg-slate-400 text-slate-700 font-bold py-2 rounded-xl text-xs transition">Batal</button>
+                <button onclick="verifyAdminPin()" class="w-1/2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs transition shadow">Masuk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL BROSUR DIGITAL -->
     <div id="brochureModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-3">
         <div class="card-box w-full max-w-4xl p-5 rounded-2xl shadow-2xl space-y-4 text-slate-800 max-h-[92vh] overflow-y-auto relative">
             <button onclick="closeBrochureModal()" class="absolute top-3 right-3 bg-red-600 hover:bg-red-700 text-white font-bold text-xs w-7 h-7 rounded-full flex items-center justify-center transition">✕</button>
@@ -686,6 +707,39 @@
 
     <!-- LOGIKA JAVASCRIPT LENGKAP -->
     <script>
+        // --- KEAMANAN ADMIN / PIN ---
+        let isAdminLoggedIn = false;
+        const ADMIN_PIN = "311294"; // PIN ADMIN BARU
+
+        function openAdminLoginModal() {
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('adminLoginError').classList.add('hidden');
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            document.getElementById('adminPinInput').focus();
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const inputPin = document.getElementById('adminPinInput').value;
+            if (inputPin === ADMIN_PIN) {
+                isAdminLoggedIn = true;
+                closeAdminLoginModal();
+                switchView('admin');
+            } else {
+                document.getElementById('adminLoginError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            switchView('user');
+            alert('Anda telah keluar dari Panel Admin.');
+        }
+
+        // --- DATA BUPER ---
         let bookedList = JSON.parse(localStorage.getItem('buperBookedListMultiStatusDP')) || [
             { zona: ["Zona A"], sekolah: "SMAN 1 Cirebon", tglMulai: "2026-07-06", tglSelesai: "2026-07-07", peserta: 120, telp: "081111222333", dp: "Rp 250.000", status: "Dikonfirmasi", alatSewa: [{nama: "Tenda Dom/Prisma", qty: 10}, {nama: "Kayu Bakar", qty: 2}] },
             { zona: ["Zona B"], sekolah: "SMPN 3 Kuningan", tglMulai: "2026-07-10", tglSelesai: "2026-07-12", peserta: 90, telp: "082222333444", dp: "", status: "Dikonfirmasi", alatSewa: [{nama: "Sound System", qty: 1}] },
@@ -1455,6 +1509,12 @@
         }
 
         function switchView(view) {
+            // Proteksi Halaman Admin
+            if (view === 'admin' && !isAdminLoggedIn) {
+                openAdminLoginModal();
+                return;
+            }
+
             const secUser = document.getElementById('sectionUser');
             const secAdmin = document.getElementById('sectionAdmin');
             const secStats = document.getElementById('sectionStats');
