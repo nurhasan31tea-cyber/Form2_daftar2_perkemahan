@@ -12,36 +12,35 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f4f6f0; }
-        .wood-theme { background: linear-gradient(135deg, #1b4d3e 0%, #113328 100%); }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
     <!-- Header / Navbar -->
-    <header class="wood-theme text-white shadow-lg sticky top-0 z-50 border-b border-emerald-900/50">
+    <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-4">
             <div class="flex items-center space-x-3">
-                <div class="bg-emerald-800/80 p-2.5 rounded-xl border border-emerald-600/30 shadow-inner">
-                    <i class="fa-solid fa-tree text-xl text-emerald-300"></i>
+                <div class="bg-emerald-700 p-2.5 rounded-xl shadow-inner">
+                    <i class="fa-solid fa-tent text-xl text-emerald-200"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-lg leading-tight tracking-wide">Buper Talaga Pancar</h1>
-                    <p class="text-xs text-emerald-200/80">Sistem Pendaftaran & Kalender Multi-Zona</p>
+                    <h1 class="font-bold text-lg leading-tight">Buper Talaga Pancar</h1>
+                    <p class="text-xs text-emerald-200">Sistem Pendaftaran & Kalender Multi-Zona (Cloud Firebase)</p>
                 </div>
             </div>
             
             <nav class="flex flex-wrap gap-2">
-                <button onclick="switchTab('form')" id="nav-form" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 text-white shadow-md transition flex items-center gap-2 border border-emerald-600/50">
+                <button onclick="switchTab('form')" id="nav-form" class="px-4 py-2 rounded-lg text-sm font-medium bg-emerald-700 text-white shadow transition flex items-center gap-2">
                     <i class="fa-solid fa-file-pen"></i> Form Pendaftaran
                 </button>
-                <button onclick="switchTab('calendar')" id="nav-calendar" class="px-4 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-800/60 text-emerald-100 transition flex items-center gap-2">
+                <button onclick="switchTab('calendar')" id="nav-calendar" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700/50 text-emerald-100 transition flex items-center gap-2">
                     <i class="fa-solid fa-calendar-days"></i> Kalender Zona
                 </button>
-                <button onclick="switchTab('stats')" id="nav-stats" class="px-4 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-800/60 text-emerald-100 transition flex items-center gap-2">
+                <button onclick="switchTab('stats')" id="nav-stats" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700/50 text-emerald-100 transition flex items-center gap-2">
                     <i class="fa-solid fa-chart-pie"></i> Statistik
                 </button>
-                <button onclick="switchTab('admin')" id="nav-admin" class="px-4 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-800/60 text-emerald-100 transition flex items-center gap-2">
+                <button onclick="switchTab('admin')" id="nav-admin" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-700/50 text-emerald-100 transition flex items-center gap-2">
                     <i class="fa-solid fa-lock"></i> Panel Admin
                 </button>
             </nav>
@@ -57,56 +56,56 @@
                 
                 <!-- Kiri: Informasi / Brosur -->
                 <div class="lg:col-span-1 space-y-4">
-                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-900/10">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
                         <h3 class="font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
-                            <i class="fa-solid fa-circle-info text-emerald-700"></i> Info & Ketentuan
+                            <i class="fa-solid fa-circle-info text-emerald-600"></i> Info & Ketentuan
                         </h3>
                         <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
-                            <li>Tarif Khusus Pelajar/Pramuka: <strong class="text-emerald-800">Rp 15.000 / orang</strong>.</li>
+                            <li>Tarif Khusus Pelajar/Pramuka: <strong class="text-emerald-700">Rp 15.000 / orang</strong>.</li>
                             <li>Wajib menjaga kebersihan dan ketertiban area hutan pinus.</li>
                             <li>Dilarang merusak vegetasi dan membuat api unggun langsung di atas tanah.</li>
                             <li>Pastikan tanggal booking tidak bentrok dengan grup lain di zona yang sama.</li>
                         </ul>
-                        <button onclick="openBrochureModal()" class="mt-4 w-full bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 border border-emerald-200">
+                        <button onclick="openBrochureModal()" class="mt-4 w-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-medium py-2 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 border border-emerald-200">
                             <i class="fa-solid fa-image"></i> Lihat Brosur / Pamflet Resmi
                         </button>
                     </div>
 
-                    <div class="wood-theme text-white p-5 rounded-2xl shadow-sm">
+                    <div class="bg-gradient-to-br from-emerald-800 to-teal-900 text-white p-5 rounded-2xl shadow-sm">
                         <h4 class="font-bold text-sm uppercase tracking-wider text-emerald-300 mb-1">Butuh Bantuan?</h4>
                         <p class="text-xs text-emerald-100 mb-3">Hubungi pengelola jika ada kendala pendaftaran atau perubahan jadwal.</p>
-                        <a href="https://wa.me/6281234567890" target="_blank" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow">
+                        <a href="https://wa.me/6281234567890" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
                             <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Admin
                         </a>
                     </div>
                 </div>
 
                 <!-- Kanan: Form Input -->
-                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-emerald-900/10">
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                     <h2 class="text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
-                        <i class="fa-solid fa-pen-to-square text-emerald-700"></i> Formulir Pemesanan Area Buper
+                        <i class="fa-solid fa-pen-to-square text-emerald-600"></i> Formulir Pemesanan Area Buper
                     </h2>
 
                     <form id="bookingForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Nama Instansi / Kelompok *</label>
-                                <input type="text" id="groupName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="Contoh: Ambalan SMAN 1 Majalengka">
+                                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Nama Instansi / Kelompok *</label>
+                                <input type="text" id="groupName" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Contoh: Ambalan SMAN 1 Majalengka">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Nama Penanggung Jawab *</label>
-                                <input type="text" id="picName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="Contoh: Kak Budi">
+                                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Nama Penanggung Jawab *</label>
+                                <input type="text" id="picName" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Contoh: Kak Budi">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Nomor WhatsApp (Aktif) *</label>
-                                <input type="tel" id="whatsapp" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="Contoh: 08123456789">
+                                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Nomor WhatsApp (Aktif) *</label>
+                                <input type="tel" id="whatsapp" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Contoh: 08123456789">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Pilih Zona Kemping *</label>
-                                <select id="zone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700 bg-white">
+                                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Pilih Zona Pemgilan / Kemping *</label>
+                                <select id="zone" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
                                     <option value="Zona A">Zona A (Area Pinus Utama)</option>
                                     <option value="Zona B">Zona B (Dekat Sumber Air)</option>
                                     <option value="Zona C">Zona C (Area Luas / Lapangan)</option>
@@ -117,45 +116,45 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Tanggal Mulai (Check-in) *</label>
-                                <input type="date" id="startDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Tanggal Mulai (Check-in) *</label>
+                                <input type="date" id="startDate" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Tanggal Selesai (Check-out) *</label>
-                                <input type="date" id="endDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Tanggal Selesai (Check-out) *</label>
+                                <input type="date" id="endDate" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Jumlah Peserta (Orang) *</label>
-                                <input type="number" id="participants" min="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="50">
+                                <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Jumlah Peserta (Orang) *</label>
+                                <input type="number" id="participants" min="1" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="50">
                             </div>
                         </div>
 
                         <!-- Sewa Alat Tambahan -->
-                        <div class="pt-1">
-                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Penyewaan Alat Tambahan (Opsional)</label>
+                        <div class="pt-2">
+                            <label class="block text-xs font-semibold uppercase text-slate-500 mb-2">Penyewaan Alat Tambahan (Opsional)</label>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-                                    <input type="checkbox" name="equipment" value="Tenda Dome" class="rounded text-emerald-700 focus:ring-emerald-700"> Tenda Dome
+                                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="equipment" value="Tenda Dome" class="rounded text-emerald-600 focus:ring-emerald-500"> Tenda Dome
                                 </label>
-                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-                                    <input type="checkbox" name="equipment" value="Tarub / Tenda Besar" class="rounded text-emerald-700 focus:ring-emerald-700"> Tarub Besar
+                                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="equipment" value="Tarub / Tenda Besar" class="rounded text-emerald-600 focus:ring-emerald-500"> Tarub Besar
                                 </label>
-                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-                                    <input type="checkbox" name="equipment" value="Sound System" class="rounded text-emerald-700 focus:ring-emerald-700"> Sound System
+                                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="equipment" value="Sound System" class="rounded text-emerald-600 focus:ring-emerald-500"> Sound System
                                 </label>
-                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
-                                    <input type="checkbox" name="equipment" value="Kayu Bakar" class="rounded text-emerald-700 focus:ring-emerald-700"> Kayu Bakar
+                                <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                    <input type="checkbox" name="equipment" value="Kayu Bakar" class="rounded text-emerald-600 focus:ring-emerald-500"> Kayu Bakar
                                 </label>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Catatan Tambahan</label>
-                            <textarea id="notes" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" placeholder="Misal: Perlu tambahan colokan listrik atau area api unggun"></textarea>
+                            <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Catatan Tambahan</label>
+                            <textarea id="notes" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Misal: Perlu tambahan colokan listrik atau area api unggun"></textarea>
                         </div>
 
                         <div class="pt-2">
-                            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-6 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <button type="submit" id="submitBtn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran Booking
                             </button>
                         </div>
@@ -167,17 +166,17 @@
 
         <!-- TAB 2: KALENDER ZONA -->
         <section id="tab-calendar" class="hidden space-y-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-900/10">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                 <div class="flex flex-wrap justify-between items-center gap-4 mb-6 pb-4 border-b border-slate-100">
                     <div>
                         <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-alt text-emerald-700"></i> Kalender Jadwal & Ketersediaan Zona
+                            <i class="fa-solid fa-calendar-alt text-emerald-600"></i> Kalender Jadwal & Ketersediaan Zona
                         </h2>
                         <p class="text-xs text-slate-500">Pilih zona dan bulan untuk melihat status jadwal kemping secara real-time.</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3">
-                        <select id="calZoneFilter" onchange="renderCalendar()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white font-semibold focus:ring-2 focus:ring-emerald-700">
+                        <select id="calZoneFilter" onchange="renderCalendar()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white font-medium focus:ring-2 focus:ring-emerald-500">
                             <option value="Semua Zona">Semua Zona</option>
                             <option value="Zona A">Zona A</option>
                             <option value="Zona B">Zona B</option>
@@ -185,23 +184,23 @@
                             <option value="Zona Wisata">Zona Wisata</option>
                         </select>
 
-                        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                            <button onclick="changeMonth(-1)" class="p-2 hover:bg-white rounded-lg text-slate-700 transition shadow-2xs"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                            <span id="calMonthLabel" class="px-3 text-sm font-bold text-slate-800 min-w-[140px] text-center">Bulan Tahun</span>
-                            <button onclick="changeMonth(1)" class="p-2 hover:bg-white rounded-lg text-slate-700 transition shadow-2xs"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                            <button onclick="changeMonth(-1)" class="p-2 hover:bg-white rounded-lg text-slate-600 transition"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                            <span id="calMonthLabel" class="px-3 text-sm font-bold text-slate-700 min-w-[140px] text-center">Bulan Tahun</span>
+                            <button onclick="changeMonth(1)" class="p-2 hover:bg-white rounded-lg text-slate-600 transition"><i class="fa-solid fa-chevron-right text-xs"></i></button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Legend -->
-                <div class="flex flex-wrap items-center gap-4 mb-4 text-xs font-semibold text-slate-600 bg-emerald-50/50 p-3 rounded-xl border border-emerald-900/10">
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span> Aktif Booking / Menginap</span>
+                <!-- Keterangan Legend / Tanda Kalender -->
+                <div class="flex flex-wrap items-center gap-4 mb-4 text-xs font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Aktif Booking / Menginap</span>
                     <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> Selesai / Check-out Hari Ini</span>
                     <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-600 inline-block"></span> Same-Day (Check-in & Out)</span>
                 </div>
 
                 <!-- Grid Kalender -->
-                <div class="grid grid-cols-7 gap-1 text-center font-bold text-xs text-slate-400 mb-2">
+                <div class="grid grid-cols-7 gap-1 text-center font-semibold text-xs text-slate-400 mb-2">
                     <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
                 </div>
                 <div id="calendarGrid" class="grid grid-cols-7 gap-1.5">
@@ -213,44 +212,44 @@
         <!-- TAB 3: STATISTIK -->
         <section id="tab-stats" class="hidden space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-900/10 flex items-center justify-between">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
                     <div>
                         <p class="text-xs uppercase font-bold text-slate-400">Total Reservasi</p>
                         <h3 id="statTotalBooking" class="text-2xl font-extrabold text-slate-800 mt-1">0</h3>
                     </div>
-                    <div class="bg-emerald-50 text-emerald-700 p-3.5 rounded-2xl"><i class="fa-solid fa-clipboard-list text-xl"></i></div>
+                    <div class="bg-emerald-50 text-emerald-600 p-3 rounded-xl"><i class="fa-solid fa-clipboard-list text-xl"></i></div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-900/10 flex items-center justify-between">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
                     <div>
                         <p class="text-xs uppercase font-bold text-slate-400">Total Peserta</p>
                         <h3 id="statTotalParticipants" class="text-2xl font-extrabold text-slate-800 mt-1">0</h3>
                     </div>
-                    <div class="bg-blue-50 text-blue-700 p-3.5 rounded-2xl"><i class="fa-solid fa-users text-xl"></i></div>
+                    <div class="bg-blue-50 text-blue-600 p-3 rounded-xl"><i class="fa-solid fa-users text-xl"></i></div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-900/10 flex items-center justify-between">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
                     <div>
                         <p class="text-xs uppercase font-bold text-slate-400">Zona Terfavorit</p>
                         <h3 id="statFavZone" class="text-xl font-extrabold text-slate-800 mt-1">-</h3>
                     </div>
-                    <div class="bg-amber-50 text-amber-700 p-3.5 rounded-2xl"><i class="fa-solid fa-fire text-xl"></i></div>
+                    <div class="bg-amber-50 text-amber-600 p-3 rounded-xl"><i class="fa-solid fa-fire text-xl"></i></div>
                 </div>
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-emerald-900/10 flex items-center justify-between">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
                     <div>
                         <p class="text-xs uppercase font-bold text-slate-400">Estimasi Pendapatan</p>
-                        <h3 id="statRevenue" class="text-xl font-extrabold text-emerald-800 mt-1">Rp 0</h3>
+                        <h3 id="statRevenue" class="text-xl font-extrabold text-emerald-700 mt-1">Rp 0</h3>
                     </div>
-                    <div class="bg-emerald-50 text-emerald-800 p-3.5 rounded-2xl"><i class="fa-solid fa-wallet text-xl"></i></div>
+                    <div class="bg-emerald-50 text-emerald-700 p-3 rounded-xl"><i class="fa-solid fa-wallet text-xl"></i></div>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-900/10">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                     <h3 class="font-bold text-sm text-slate-800 mb-4">Distribusi Peserta per Zona</h3>
                     <div class="relative h-64 flex items-center justify-center">
                         <canvas id="zoneChart"></canvas>
                     </div>
                 </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-900/10">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                     <h3 class="font-bold text-sm text-slate-800 mb-4">Tren Pemesanan Bulanan</h3>
                     <div class="relative h-64 flex items-center justify-center">
                         <canvas id="monthlyChart"></canvas>
@@ -262,8 +261,8 @@
         <!-- TAB 4: PANEL ADMIN -->
         <section id="tab-admin" class="hidden space-y-6">
             <!-- Modal / Form Login PIN -->
-            <div id="adminLoginBox" class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-sm border border-emerald-900/10 text-center space-y-4">
-                <div class="wood-theme text-white w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-xl shadow">
+            <div id="adminLoginBox" class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center space-y-4">
+                <div class="bg-emerald-50 text-emerald-600 w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-xl">
                     <i class="fa-solid fa-lock"></i>
                 </div>
                 <div>
@@ -271,28 +270,28 @@
                     <p class="text-xs text-slate-500 mt-1">Masukkan kode PIN pengelola untuk mengelola daftar pemesanan.</p>
                 </div>
                 <div class="space-y-3">
-                    <input type="password" id="adminPinInput" placeholder="Masukkan PIN Admin" class="w-full text-center px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700 tracking-widest font-bold">
-                    <button onclick="verifyAdminPin()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-sm transition shadow">
+                    <input type="password" id="adminPinInput" placeholder="Masukkan PIN Admin" class="w-full text-center px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 tracking-widest font-bold">
+                    <button onclick="verifyAdminPin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow">
                         Masuk Panel Admin
                     </button>
                 </div>
             </div>
 
-            <!-- Konten Panel Admin -->
+            <!-- Konten Panel Admin (Setelah Login) -->
             <div id="adminContentBox" class="hidden space-y-6">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-emerald-900/10 flex flex-wrap justify-between items-center gap-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-wrap justify-between items-center gap-4">
                     <div>
                         <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-clipboard-user text-emerald-700"></i> Daftar Kelola Reservasi Masuk (Realtime)
+                            <i class="fa-solid fa-clipboard-user text-emerald-600"></i> Daftar Kelola Reservasi Masuk (Cloud Firestore)
                         </h2>
                         <p class="text-xs text-slate-500">Konfirmasi status, hapus, atau hubungi pemesan via WhatsApp otomatis.</p>
                     </div>
-                    <button onclick="logoutAdmin()" class="bg-rose-50 text-rose-600 hover:bg-rose-100 font-semibold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="bg-rose-50 text-rose-600 hover:bg-rose-100 font-medium px-4 py-2 rounded-xl text-xs transition flex items-center gap-2">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar Admin
                     </button>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-emerald-900/10 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-xs sm:text-sm">
                             <thead>
@@ -318,16 +317,16 @@
 
     <!-- Modal Brosur -->
     <div id="brochureModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl relative animate-in">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl relative animate-in fade-in zoom-in duration-200">
             <div class="flex justify-between items-center pb-3 border-b border-slate-100">
                 <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-image text-emerald-700"></i> Brosur Resmi Buper Talaga Pancar
+                    <i class="fa-solid fa-image text-emerald-600"></i> Brosur Resmi Buper Talaga Pancar
                 </h3>
                 <button onclick="closeBrochureModal()" class="text-slate-400 hover:text-slate-600 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="text-center space-y-3">
                 <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-100">
-                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Brosur Talaga Pancar" class="w-full h-56 object-cover rounded-xl shadow-sm">
+                    <img id="brochureImagePreview" src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="Brosur Talaga Pancar" class="w-full h-56 object-cover rounded-lg shadow-sm">
                 </div>
                 <div class="space-y-1 text-left text-xs text-slate-600">
                     <p><strong>Fasilitas Unggulan:</strong> Area perkemahan teduh di bawah tegakan pohon pinus, sumber air bersih melimpah, MCK terawat, warung lokal, dan akses jalur trekking curug.</p>
@@ -335,7 +334,7 @@
                 </div>
             </div>
             <div class="pt-2">
-                <button onclick="closeBrochureModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">
+                <button onclick="closeBrochureModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">
                     Tutup
                 </button>
             </div>
@@ -347,79 +346,80 @@
         <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
             <div class="flex justify-between items-center pb-3 border-b border-slate-100">
                 <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-calendar-day text-emerald-700"></i> Detail Jadwal (<span id="modalDateTitle">Tanggal</span>)
+                    <i class="fa-solid fa-calendar-day text-emerald-600"></i> Detail Jadwal (<span id="modalDateTitle">Tanggal</span>)
                 </h3>
                 <button onclick="closeCalendarModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div id="modalDateContent" class="space-y-3 max-h-60 overflow-y-auto text-xs sm:text-sm">
                 <!-- List Booking per tanggal -->
             </div>
-            <button onclick="closeCalendarModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">
+            <button onclick="closeCalendarModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 rounded-xl text-sm transition">
                 Tutup
             </button>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="wood-theme text-emerald-200/80 border-t border-emerald-900/50 py-4 text-center text-xs mt-auto">
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-auto">
         <p>&copy; 2026 Bumi Perkemahan (Buper) Talaga Pancar. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <!-- Firebase SDK & Integrasi Realtime Database -->
+    <!-- Firebase Integration Script -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-analytics.js";
-        import { getDatabase, ref, set, get, push, remove, onValue, update } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-database.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
+        // Konfigurasi Firebase Anda (Silakan ganti nilai di bawah ini dengan kredensial proyek Firebase Anda)
         const firebaseConfig = {
-            apiKey: "AIzaSyA4vpTutrVaSFbaGVVyqLejbQvNKzPtvCk",
-            authDomain: "aplikasi-booking-kalender.firebaseapp.com",
-            databaseURL: "https://aplikasi-booking-kalender-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "aplikasi-booking-kalender",
-            storageBucket: "aplikasi-booking-kalender.firebasestorage.app",
-            messagingSenderId: "964123373228",
-            appId: "1:964123373228:web:c026c14308dbaa02237909",
-            measurementId: "G-BRZMWE29R0"
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
         };
 
         const app = initializeApp(firebaseConfig);
-        const analytics = getAnalytics(app);
-        const db = getDatabase(app);
+        const db = getFirestore(app);
 
+        // State Global Aplikasi
         window.bookings = [];
         let currentCalDate = new Date(2026, 7, 1); // Agustus 2026
         let zoneChartInstance = null;
         let monthlyChartInstance = null;
 
-        const bookingsRef = ref(db, 'bookings');
-        onValue(bookingsRef, (snapshot) => {
-            const data = snapshot.val();
-            window.bookings = [];
-            if (data) {
-                Object.keys(data).forEach(key => {
-                    window.bookings.push({
-                        firebaseKey: key,
-                        ...data[key]
-                    });
-                });
-            }
-            renderCalendar();
-            updateStats();
-            renderAdminTable();
-        });
+        // Inisialisasi Real-time Listener Firestore
+        function initFirebaseListener() {
+            onSnapshot(collection(db, "bookings"), (snapshot) => {
+                window.bookings = snapshot.docs.map(docSnap => ({
+                    firebaseId: docSnap.id,
+                    ...docSnap.data()
+                }));
+                
+                renderCalendar();
+                updateStats();
+                renderAdminTable();
+            }, (error) => {
+                console.error("Gagal menyinkronkan data Firestore: ", error);
+            });
+        }
+        initFirebaseListener();
 
-        window.handleFormSubmit = function(e) {
+        // Handler Submit Form Pendaftaran
+        window.handleFormSubmit = async function(e) {
             e.preventDefault();
             
             const startDate = document.getElementById('startDate').value;
             const endDate = document.getElementById('endDate').value;
             const zone = document.getElementById('zone').value;
+            const submitBtn = document.getElementById('submitBtn');
 
             if(endDate < startDate) {
                 alert('Tanggal selesai (check-out) tidak boleh lebih awal dari tanggal mulai (check-in)!');
                 return;
             }
 
+            // Cek Bentrok Zona
             const isConflict = window.bookings.some(b => {
                 if(b.zone !== zone || b.status === 'Dibatalkan') return false;
                 return !(endDate < b.startDate || startDate > b.endDate);
@@ -433,7 +433,7 @@
             const selectedEquip = Array.from(document.querySelectorAll('input[name="equipment"]:checked')).map(el => el.value);
 
             const newBooking = {
-                id: 'BUP-' + Math.floor(100 + Math.random() * 900),
+                id: 'BUP-' + Math.floor(1000 + Math.random() * 9000),
                 groupName: document.getElementById('groupName').value,
                 picName: document.getElementById('picName').value,
                 whatsapp: document.getElementById('whatsapp').value,
@@ -443,56 +443,74 @@
                 participants: parseInt(document.getElementById('participants').value),
                 equipment: selectedEquip,
                 notes: document.getElementById('notes').value,
-                status: 'Pending'
+                status: 'Pending',
+                createdAt: new Date().toISOString()
             };
 
-            push(bookingsRef, newBooking)
-                .then(() => {
-                    alert('Pendaftaran berhasil dikirim dan tersimpan secara real-time! Status saat ini: Pending.');
-                    document.getElementById('bookingForm').reset();
-                    switchTab('calendar');
-                })
-                .catch((error) => {
-                    alert('Gagal mengirim data: ' + error.message);
-                });
-        };
-
-        window.toggleStatus = function(firebaseKey) {
-            const b = window.bookings.find(item => item.firebaseKey === firebaseKey);
-            if(b) {
-                let nextStatus = 'Pending';
-                if(b.status === 'Pending') nextStatus = 'Dikonfirmasi';
-                else if(b.status === 'Dikonfirmasi') nextStatus = 'Dibatalkan';
-                else nextStatus = 'Pending';
-
-                const targetRef = ref(db, 'bookings/' + firebaseKey);
-                update(targetRef, { status: nextStatus });
+            try {
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Menyimpan ke Cloud...";
+                
+                await addDoc(collection(db, "bookings"), newBooking);
+                
+                alert('Pendaftaran berhasil dikirim dan tersimpan di database Cloud! Status saat ini: Pending.');
+                document.getElementById('bookingForm').reset();
+                switchTab('calendar');
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                alert("Terjadi kesalahan saat menyimpan data ke database.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran Booking';
             }
         };
 
-        window.deleteBooking = function(firebaseKey) {
+        // Ubah Status di Firebase
+        window.toggleStatus = async function(firebaseId, currentStatus) {
+            let nextStatus = 'Pending';
+            if(currentStatus === 'Pending') nextStatus = 'Dikonfirmasi';
+            else if(currentStatus === 'Dikonfirmasi') nextStatus = 'Dibatalkan';
+            else nextStatus = 'Pending';
+
+            try {
+                const docRef = doc(db, "bookings", firebaseId);
+                await updateDoc(docRef, { status: nextStatus });
+            } catch (error) {
+                console.error("Gagal memperbarui status: ", error);
+                alert("Gagal mengubah status di database.");
+            }
+        };
+
+        // Hapus Data dari Firebase
+        window.deleteBooking = async function(firebaseId) {
             if(confirm('Apakah Anda yakin ingin menghapus data booking ini dari database?')) {
-                const targetRef = ref(db, 'bookings/' + firebaseKey);
-                remove(targetRef);
+                try {
+                    await deleteDoc(doc(db, "bookings", firebaseId));
+                } catch (error) {
+                    console.error("Gagal menghapus data: ", error);
+                    alert("Gagal menghapus data.");
+                }
             }
         };
 
+        // Navigasi Tab
         window.switchTab = function(tabId) {
             ['form', 'calendar', 'stats', 'admin'].forEach(id => {
                 document.getElementById('tab-' + id).classList.add('hidden');
-                document.getElementById('nav-' + id).classList.remove('bg-emerald-700', 'text-white', 'shadow-md');
-                document.getElementById('nav-' + id).classList.add('hover:bg-emerald-800/60', 'text-emerald-100');
+                document.getElementById('nav-' + id).classList.remove('bg-emerald-700', 'text-white', 'shadow');
+                document.getElementById('nav-' + id).classList.add('hover:bg-emerald-700/50', 'text-emerald-100');
             });
 
             document.getElementById('tab-' + tabId).classList.remove('hidden');
             const activeNav = document.getElementById('nav-' + tabId);
-            activeNav.classList.add('bg-emerald-700', 'text-white', 'shadow-md');
-            activeNav.classList.remove('hover:bg-emerald-800/60', 'text-emerald-100');
+            activeNav.classList.add('bg-emerald-700', 'text-white', 'shadow');
+            activeNav.classList.remove('hover:bg-emerald-700/50', 'text-emerald-100');
 
             if(tabId === 'calendar') renderCalendar();
             if(tabId === 'stats') renderCharts();
         };
 
+        // Render Kalender
         window.renderCalendar = function() {
             const grid = document.getElementById('calendarGrid');
             if(!grid) return;
@@ -510,7 +528,7 @@
 
             for(let i = 0; i < firstDayIndex; i++) {
                 const emptyDiv = document.createElement('div');
-                emptyDiv.className = "h-20 bg-slate-100/40 rounded-xl opacity-30";
+                emptyDiv.className = "h-20 bg-slate-100/50 rounded-xl opacity-40";
                 grid.appendChild(emptyDiv);
             }
 
@@ -520,7 +538,7 @@
                 const currentDateFormatted = `${year}-${monthStr}-${dayStr}`;
 
                 const cell = document.createElement('div');
-                cell.className = "h-20 bg-white rounded-xl border border-slate-200/80 p-1.5 flex flex-col justify-between relative hover:border-emerald-600 transition cursor-pointer overflow-hidden shadow-2xs";
+                cell.className = "h-20 bg-white rounded-xl border border-slate-100 p-1.5 flex flex-col justify-between relative hover:border-emerald-300 transition cursor-pointer overflow-hidden shadow-2xs";
 
                 const matchingBookings = window.bookings.filter(b => {
                     if(b.status === 'Dibatalkan') return false;
@@ -534,14 +552,14 @@
                 let indicatorHTML = '';
                 if(matchingBookings.length > 0) {
                     if(isSameDayBooking) {
-                        cell.classList.add('bg-purple-50/70', 'border-purple-300');
-                        indicatorHTML = `<span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-purple-600" title="Same-Day Check-in & Out"></span>`;
+                        cell.classList.add('bg-purple-50/70', 'border-purple-200');
+                        indicatorHTML = `<span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-purple-600" title="Same-Day"></span>`;
                     } else if(isCheckOutDay) {
-                        cell.classList.add('bg-amber-50/70', 'border-amber-300');
-                        indicatorHTML = `<span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-amber-500" title="Hari Terakhir / Check-out"></span>`;
+                        cell.classList.add('bg-amber-50/70', 'border-amber-200');
+                        indicatorHTML = `<span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-amber-500" title="Check-out"></span>`;
                     } else {
-                        cell.classList.add('bg-emerald-50/60', 'border-emerald-300');
-                        indicatorHTML = `<span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse" title="Aktif Kemping"></span>`;
+                        cell.classList.add('bg-emerald-50/50', 'border-emerald-200');
+                        indicatorHTML = `<span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" title="Aktif"></span>`;
                     }
                 }
 
@@ -552,7 +570,7 @@
                     </div>
                     <div class="space-y-0.5 overflow-hidden">
                         ${matchingBookings.slice(0, 2).map(b => `
-                            <div class="text-[10px] bg-white text-slate-700 px-1 py-0.5 rounded truncate border border-slate-100 font-semibold shadow-2xs">
+                            <div class="text-[10px] bg-white/90 text-slate-700 px-1 py-0.5 rounded truncate border border-slate-100 font-medium">
                                 ${b.groupName}
                             </div>
                         `).join('')}
@@ -578,14 +596,14 @@
                 container.innerHTML = `<p class="text-slate-500 italic text-center py-4">Tidak ada jadwal booking pada tanggal ini.</p>`;
             } else {
                 container.innerHTML = matches.map(b => {
-                    let statusBadge = b.startDate === b.endDate ? '<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded text-[10px] font-bold">Same-Day</span>' : (b.endDate === dateStr ? '<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-[10px] font-bold">Check-out Hari Ini</span>' : '<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[10px] font-bold">Menginap</span>');
+                    let statusBadge = b.startDate === b.endDate ? '<span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded text-[10px] font-bold">Same-Day</span>' : (b.endDate === dateStr ? '<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-[10px] font-bold">Check-out</span>' : '<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[10px] font-bold">Menginap</span>');
                     return `
-                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1">
                             <div class="flex justify-between items-center">
                                 <strong class="text-slate-800 text-sm">${b.groupName}</strong>
                                 ${statusBadge}
                             </div>
-                            <p class="text-xs text-slate-500"><i class="fa-solid fa-location-dot text-emerald-700"></i> ${b.zone} | <i class="fa-solid fa-users"></i> ${b.participants} Orang</p>
+                            <p class="text-xs text-slate-500"><i class="fa-solid fa-location-dot text-emerald-600"></i> ${b.zone} | <i class="fa-solid fa-users"></i> ${b.participants} Orang</p>
                             <p class="text-xs text-slate-500">PIC: ${b.picName} (${b.whatsapp})</p>
                         </div>
                     `;
@@ -598,13 +616,15 @@
             document.getElementById('calendarDetailModal').classList.add('hidden');
         };
 
+        // Statistik & Grafik
         window.updateStats = function() {
-            const totalBooking = window.bookings.filter(b => b.status !== 'Dibatalkan').length;
-            const totalParticipants = window.bookings.filter(b => b.status !== 'Dibatalkan').reduce((sum, b) => sum + b.participants, 0);
+            const activeBookings = window.bookings.filter(b => b.status !== 'Dibatalkan');
+            const totalBooking = activeBookings.length;
+            const totalParticipants = activeBookings.reduce((sum, b) => sum + b.participants, 0);
             const estimatedRev = totalParticipants * 15000;
 
             const zoneCounts = {};
-            window.bookings.filter(b => b.status !== 'Dibatalkan').forEach(b => {
+            activeBookings.forEach(b => {
                 zoneCounts[b.zone] = (zoneCounts[b.zone] || 0) + b.participants;
             });
             let favZone = '-';
@@ -616,14 +636,16 @@
                 }
             }
 
-            document.getElementById('statTotalBooking').innerText = totalBooking;
-            document.getElementById('statTotalParticipants').innerText = totalParticipants;
-            document.getElementById('statFavZone').innerText = favZone;
-            document.getElementById('statRevenue').innerText = 'Rp ' + estimatedRev.toLocaleString('id-ID');
+            if(document.getElementById('statTotalBooking')) {
+                document.getElementById('statTotalBooking').innerText = totalBooking;
+                document.getElementById('statTotalParticipants').innerText = totalParticipants;
+                document.getElementById('statFavZone').innerText = favZone;
+                document.getElementById('statRevenue').innerText = 'Rp ' + estimatedRev.toLocaleString('id-ID');
+            }
         };
 
         window.renderCharts = function() {
-            window.updateStats();
+            updateStats();
             
             const zoneData = { 'Zona A': 0, 'Zona B': 0, 'Zona C': 0, 'Zona Wisata': 0 };
             window.bookings.filter(b => b.status !== 'Dibatalkan').forEach(b => {
@@ -638,7 +660,7 @@
                     labels: Object.keys(zoneData),
                     datasets: [{
                         data: Object.values(zoneData),
-                        backgroundColor: ['#047857', '#2563eb', '#d97706', '#7c3aed']
+                        backgroundColor: ['#059669', '#3b82f6', '#f59e0b', '#8b5cf6']
                     }]
                 },
                 options: { responsive: true, maintainAspectRatio: false }
@@ -653,7 +675,7 @@
                     datasets: [{
                         label: 'Jumlah Peserta',
                         data: [120, 200, 350, 180, 90, 150],
-                        backgroundColor: '#047857',
+                        backgroundColor: '#059669',
                         borderRadius: 8
                     }]
                 },
@@ -661,6 +683,7 @@
             });
         };
 
+        // Admin Panel PIN (311294)
         window.verifyAdminPin = function() {
             const pin = document.getElementById('adminPinInput').value;
             if(pin === '311294') {
@@ -668,7 +691,7 @@
                 document.getElementById('adminContentBox').classList.remove('hidden');
                 renderAdminTable();
             } else {
-                alert('PIN Admin Salah! (Petunjuk: Tanggal lahir Anda)');
+                alert('PIN Admin Salah!');
             }
         };
 
@@ -688,7 +711,7 @@
             }
 
             tbody.innerHTML = window.bookings.map(b => {
-                let badgeColor = b.status === 'Dikonfirmasi' ? 'bg-emerald-100 text-emerald-800' : (b.status === 'Pending' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800');
+                let badgeColor = b.status === 'Dikonfirmasi' ? 'bg-emerald-100 text-emerald-700' : (b.status === 'Pending' ? 'bg-amber-100 text-amber-700' : 'bg-rose-100 text-rose-700');
                 const waMessage = encodeURIComponent(`Halo Kak ${b.picName}, konfirmasi pemesanan di Buper Talaga Pancar untuk instansi ${b.groupName} (${b.zone}) pada tanggal ${b.startDate} s/d ${b.endDate} statusnya adalah: *${b.status}*. Terima kasih!`);
                 
                 return `
@@ -697,16 +720,16 @@
                             <strong class="text-slate-800 block">${b.groupName}</strong>
                             <span class="text-xs text-slate-400">PIC: ${b.picName} (${b.whatsapp})</span>
                         </td>
-                        <td class="p-4"><span class="font-semibold text-slate-700">${b.zone}</span></td>
-                        <td class="p-4 text-xs font-medium">
+                        <td class="p-4"><span class="font-medium text-slate-700">${b.zone}</span></td>
+                        <td class="p-4 text-xs">
                             ${b.startDate === b.endDate ? '<span class="text-purple-600 font-bold">Same-Day:</span> ' + b.startDate : b.startDate + ' s/d ' + b.endDate}
                         </td>
-                        <td class="p-4 font-medium">${b.participants} Orang</td>
+                        <td class="p-4">${b.participants} Orang</td>
                         <td class="p-4"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeColor}">${b.status}</span></td>
                         <td class="p-4 text-center space-x-1">
-                            <button onclick="toggleStatus('${b.firebaseKey}')" title="Ubah Status" class="bg-blue-50 text-blue-600 hover:bg-blue-100 p-2 rounded-xl transition"><i class="fa-solid fa-rotate"></i></button>
-                            <a href="https://wa.me/${b.whatsapp.replace(/^0/, '62')}?text=${waMessage}" target="_blank" title="Kirim WA" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-100 p-2 rounded-xl inline-block transition"><i class="fa-brands fa-whatsapp"></i></a>
-                            <button onclick="deleteBooking('${b.firebaseKey}')" title="Hapus" class="bg-rose-50 text-rose-600 hover:bg-rose-100 p-2 rounded-xl transition"><i class="fa-solid fa-trash"></i></button>
+                            <button onclick="toggleStatus('${b.firebaseId}', '${b.status}')" title="Ubah Status" class="bg-blue-50 text-blue-600 hover:bg-blue-100 p-2 rounded-lg transition"><i class="fa-solid fa-rotate"></i></button>
+                            <a href="https://wa.me/${b.whatsapp.replace(/^0/, '62')}?text=${waMessage}" target="_blank" title="Kirim WA" class="bg-emerald-50 text-emerald-600 hover:bg-emerald-100 p-2 rounded-lg inline-block transition"><i class="fa-brands fa-whatsapp"></i></a>
+                            <button onclick="deleteBooking('${b.firebaseId}')" title="Hapus" class="bg-rose-50 text-rose-600 hover:bg-rose-100 p-2 rounded-lg transition"><i class="fa-solid fa-trash"></i></button>
                         </td>
                     </tr>
                 `;
