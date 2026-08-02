@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -70,7 +70,7 @@
                             <span>📅</span> Kalender Per Zona
                         </h2>
                     </div>
-                    <p class="text-xs text-amber-100/80 mb-2">Pilih Zona & Bulan untuk melihat jadwal terkonfirmasi:</p>
+                    <p class="text-xs text-amber-100/80 mb-2">Pilih Zona & Bulan. Klik tanggal untuk melihat nama sekolah yang booking:</p>
 
                     <!-- Pilihan Zona untuk Kalender -->
                     <div class="mb-2">
@@ -833,7 +833,7 @@
                 const modal = document.getElementById('customDialogModal');
                 document.getElementById('dialogIcon').innerText = icon;
                 document.getElementById('dialogTitle').innerText = title || (type === 'alert' ? 'Perhatian' : 'Konfirmasi');
-                document.getElementById('dialogMessage').innerText = message;
+                document.getElementById('dialogMessage').innerHTML = message;
                 
                 const btnContainer = document.getElementById('dialogButtons');
                 btnContainer.innerHTML = '';
@@ -910,11 +910,15 @@
 
         const HTM_PELAJAR_PER_PERSON = 15000;
 
-        // --- DATA BUPER ---
+        // --- DATA BUPER DENGAN TANGGAL AKTIF HARI INI ---
+        const now = new Date();
+        const curY = now.getFullYear();
+        const curM = String(now.getMonth() + 1).padStart(2, '0');
+
         let bookedList = JSON.parse(localStorage.getItem('buperBookedListMultiStatusDP')) || [
-            { zona: ["Zona A"], sekolah: "SMAN 1 Cirebon", tglMulai: "2026-07-06", tglSelesai: "2026-07-07", peserta: 120, telp: "081111222333", dp: "Rp 250.000", status: "Dikonfirmasi", alatSewa: [{nama: "Tenda Dom/Prisma", qty: 10}, {nama: "Kayu Bakar", qty: 2}] },
-            { zona: ["Zona B"], sekolah: "SMPN 3 Kuningan", tglMulai: "2026-07-10", tglSelesai: "2026-07-12", peserta: 90, telp: "082222333444", dp: "", status: "Dikonfirmasi", alatSewa: [{nama: "Sound System", qty: 1}] },
-            { zona: ["Zona C", "Zona Wisata"], sekolah: "MTs Negeri 1 Cirebon", tglMulai: "2026-07-14", tglSelesai: "2026-07-16", peserta: 240, telp: "083333444555", dp: "Rp 500.000", status: "Pending", alatSewa: [{nama: "Catering", qty: 240}, {nama: "Sound System", qty: 1}, {nama: "Tarub", qty: 1}] }
+            { zona: ["Zona A"], sekolah: "SMAN 1 Cirebon", tglMulai: `${curY}-${curM}-06`, tglSelesai: `${curY}-${curM}-07`, peserta: 120, telp: "081111222333", dp: "Rp 250.000", status: "Dikonfirmasi", alatSewa: [{nama: "Tenda Dom/Prisma", qty: 10}, {nama: "Kayu Bakar", qty: 2}] },
+            { zona: ["Zona B"], sekolah: "SMPN 3 Kuningan", tglMulai: `${curY}-${curM}-10`, tglSelesai: `${curY}-${curM}-12`, peserta: 90, telp: "082222333444", dp: "", status: "Dikonfirmasi", alatSewa: [{nama: "Sound System", qty: 1}] },
+            { zona: ["Zona C", "Zona Wisata"], sekolah: "MTs Negeri 1 Cirebon", tglMulai: `${curY}-${curM}-14`, tglSelesai: `${curY}-${curM}-16`, peserta: 240, telp: "083333444555", dp: "Rp 500.000", status: "Pending", alatSewa: [{nama: "Catering", qty: 240}, {nama: "Sound System", qty: 1}, {nama: "Tarub", qty: 1}] }
         ];
 
         bookedList = bookedList.map(item => {
@@ -1342,30 +1346,52 @@
         function getCalendarDateStatus(dateStr, targetZona) {
             let confirmed = bookedList.filter(item => item.status === "Dikonfirmasi" && item.zona.includes(targetZona));
             
+            let matchingBookings = [];
             let startsCount = 0;
             let endsCount = 0;
             let isOvernightBooked = false;
 
             confirmed.forEach(item => {
-                if (dateStr === item.tglMulai) startsCount++;
-                if (dateStr === item.tglSelesai) endsCount++;
+                let startStr = item.tglMulai;
+                let endStr = item.tglSelesai;
+
+                if (dateStr === startStr) startsCount++;
+                if (dateStr === endStr) endsCount++;
                 
-                if (dateStr >= item.tglMulai && dateStr < item.tglSelesai) {
+                if (dateStr >= startStr && dateStr <= endStr) {
                     isOvernightBooked = true;
+                    if (!matchingBookings.includes(item.sekolah)) {
+                        matchingBookings.push(item.sekolah);
+                    }
                 }
             });
 
             if (endsCount > 0 && startsCount > 0) {
-                return { status: 'TRANSITION', label: 'Pergantian Grup (Check-in & Check-out)' };
+                return { status: 'TRANSITION', label: 'Pergantian Grup (Check-in & Check-out)', schools: matchingBookings };
             }
             if (endsCount > 0 && !isOvernightBooked) {
-                return { status: 'TRANSITION', label: 'Hari Check-out (Tersedia Check-in Baru)' };
+                return { status: 'TRANSITION', label: 'Hari Check-out (Tersedia Check-in Baru)', schools: matchingBookings };
             }
             if (isOvernightBooked || startsCount > 0) {
-                return { status: 'BOOKED', label: 'Terboking Full' };
+                return { status: 'BOOKED', label: 'Terboking Full', schools: matchingBookings };
             }
 
-            return { status: 'AVAILABLE', label: 'Tersedia' };
+            return { status: 'AVAILABLE', label: 'Tersedia', schools: [] };
+        }
+
+        // --- FUNGSI KETIKA TANGGAL KALENDER DIKLIK ---
+        function handleCalendarDateClick(dateStr, targetZona) {
+            let dateInfo = getCalendarDateStatus(dateStr, targetZona);
+            let title = `Informasi Tanggal: ${dateStr} (${targetZona})`;
+            let icon = '📅';
+
+            if (dateInfo.schools && dateInfo.schools.length > 0) {
+                let schoolListText = dateInfo.schools.map(s => `• <b>${s}</b>`).join('<br>');
+                let message = `Status: <b>${dateInfo.label}</b><br><br>Sekolah / Instansi yang Memesan:<br>${schoolListText}`;
+                showCustomDialog({ title, message, icon: '🏫', type: 'alert' });
+            } else {
+                showCustomDialog({ title, message: `Status: <b>Tersedia</b>\nBelum ada jadwal booking di zona ini pada tanggal ${dateStr}.`, icon: '✅', type: 'alert' });
+            }
         }
 
         function renderCalendar() {
@@ -1393,16 +1419,19 @@
                 
                 let dateInfo = getCalendarDateStatus(dateStr, selectedZona);
                 
-                let bgStyle = 'bg-emerald-950/40 text-emerald-100 hover:bg-emerald-800';
+                let bgStyle = 'bg-emerald-950/40 text-emerald-100 hover:bg-emerald-800 cursor-pointer';
                 if (dateInfo.status === 'BOOKED') {
-                    bgStyle = 'bg-red-600 text-white font-bold shadow';
+                    bgStyle = 'bg-red-600 text-white font-bold shadow cursor-pointer hover:bg-red-700';
                 } else if (dateInfo.status === 'TRANSITION') {
-                    bgStyle = 'bg-amber-500 text-white font-bold shadow border border-amber-300';
+                    bgStyle = 'bg-amber-500 text-white font-bold shadow border border-amber-300 cursor-pointer hover:bg-amber-600';
                 }
 
                 dayDiv.className = `h-7 flex items-center justify-center rounded text-xs transition-all ${bgStyle}`;
                 dayDiv.innerText = day;
-                dayDiv.title = `${dateStr}: ${dateInfo.label} [${selectedZona}]`;
+                dayDiv.title = `${dateStr}: ${dateInfo.label} [${selectedZona}] (Klik untuk detail)`;
+                
+                dayDiv.onclick = () => handleCalendarDateClick(dateStr, selectedZona);
+
                 calendarDaysEl.appendChild(dayDiv);
             }
         }
